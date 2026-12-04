@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background-color: #0d0d0d;
+    color: #fff;
+}
+
+/* Start menyu */
+#blocker {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 12, 0.88);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    cursor: pointer;
+}
+
+#instructions {
+    text-align: center;
+    border: 1px solid #e63946;
+    padding: 40px;
+    border-radius: 12px;
+    background: #141418;
+    box-shadow: 0 0 30px rgba(230, 57, 70, 0.3);
+}
+
+#instructions h1 {
+    color: #e63946;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.controls-info {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.controls-info b {
+    color: #fff;
+}
+
+/* HUD */
+#hud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Crosshair */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    transition: opacity 0.15s;
+}
+
+#crosshair .dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #00ff66;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#crosshair .line {
+    position: absolute;
+    background: #00ff66;
+}
+
+#crosshair .top { width: 2px; height: 6px; top: 0; left: 11px; }
+#crosshair .bottom { width: 2px; height: 6px; bottom: 0; left: 11px; }
+#crosshair .left { width: 6px; height: 2px; left: 0; top: 11px; }
+#crosshair .right { width: 6px; height: 2px; right: 0; top: 11px; }
+
+/* Snayper Scope */
+#sniper-scope {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 28%, #000 30%);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.scope-circle {
+    width: 58vh;
+    height: 58vh;
+    border: 3px solid #111;
+    border-radius: 50%;
+    position: relative;
+}
+
+.scope-cross-h {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 0, 0, 0.7);
+}
+
+.scope-cross-v {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: rgba(255, 0, 0, 0.7);
+}
+
+/* Top & Bottom Bars */
+.top-bar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-box, #toggle-view-btn {
+    background: rgba(15, 15, 20, 0.8);
+    border: 1px solid #333;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#toggle-view-btn {
+    pointer-events: auto;
+    color: #fff;
+    cursor: pointer;
+    border-color: #e63946;
+}
+
+#toggle-view-btn:hover {
+    background: #e63946;
+}
+
+.bottom-bar {
+    position: absolute;
+    bottom: 25px;
+    right: 30px;
+    text-align: right;
+}
+
+.weapon-info {
+    background: rgba(15, 15, 20, 0.85);
+    border-right: 4px solid #e63946;
+    padding: 12px 22px;
+    border-radius: 4px;
+}
+
+#weapon-name {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+#ammo-display {
+    font-size: 32px;
+    font-weight: bold;
+    color: #fff;
+}
+
+#reload-msg {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffbe0b;
+    font-weight: bold;
+    letter-spacing: 2px;
+    display: none;
+}
